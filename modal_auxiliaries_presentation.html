@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Guide to Modal Auxiliaries</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#1a1412',
+                        roast: '#281e1b',
+                        mocha: '#3d2e2a',
+                        bark: '#5c4740',
+                        caramel: '#8c6849',
+                        bronze: '#b8860b',
+                        amberGold: '#d4af37',
+                        cream: '#f9f6f0',
+                        parchment: '#eae4d9',
+                        softGold: '#dfc07d'
+                    },
+                    fontFamily: {
+                        serifTitle: ['Cinzel', 'serif'],
+                        editorial: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbars and transition effects */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1412;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d2e2a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c6849;
+        }
+        
+        .slide-transition {
+            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-panel {
+            background: rgba(40, 30, 27, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(140, 104, 73, 0.3);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f9f6f0 0%, #dfc07d 50%, #b8860b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .interactive-card {
+            transition: all 0.25s ease-in-out;
+        }
+        .interactive-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Hotspot animation */
+        @keyframes pulse-gold {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .hotspot-ring {
+            animation: pulse-gold 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-espresso text-cream font-sans min-h-screen flex flex-col justify-between overflow-hidden selection:bg-caramel selection:text-cream">
+
+    <!-- Top Navigation Bar -->
+    <header class="h-16 border-b border-mocha/50 bg-roast/90 backdrop-blur px-4 md:px-8 flex items-center justify-between z-30 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-caramel/30 border border-amberGold/50 flex items-center justify-center text-amberGold">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <h1 class="font-serifTitle text-xs md:text-sm tracking-wider uppercase text-amberGold">Academic Masterclass</h1>
+                <p class="text-xs text-parchment/70 font-light truncate max-w-[200px] sm:max-w-xs md:max-w-md">Modal Auxiliaries in Professional Communication</p>
+            </div>
+        </div>
+
+        <!-- Center Counter -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-espresso border border-bark/40 text-xs font-mono text-parchment/80">
+            <span>Slide</span>
+            <span id="current-slide-num" class="text-amberGold font-bold">1</span>
+            <span>/</span>
+            <span id="total-slides-num">8</span>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2">
+            <button onclick="toggleDrawer()" class="p-2 rounded-lg bg-mocha hover:bg-bark border border-bark/50 text-parchment hover:text-white transition" title="Slide Index Menu">
+                <i data-lucide="grid" class="w-4 h-4"></i>
+            </button>
+            <button onclick="toggleFullscreen()" class="p-2 rounded-lg bg-mocha hover:bg-bark border border-bark/50 text-parchment hover:text-white transition" title="Toggle Fullscreen">
+                <i data-lucide="maximize" class="w-4 h-4"></i>
+            </button>
+            <button onclick="downloadStandaloneSource()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-caramel hover:bg-bark text-cream border border-amberGold/40 text-xs font-semibold shadow-md transition" title="Download standalone index.html file">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span class="hidden md:inline">Download .html</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Slide Progress Bar -->
+    <div class="w-full h-1 bg-mocha/60 relative z-30">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-caramel via-amberGold to-softGold transition-all duration-300 w-1/8"></div>
+    </div>
+
+    <!-- MAIN PRESENTATION CONTAINER -->
+    <main class="relative flex-1 overflow-hidden flex items-center justify-center p-3 md:p-6 lg:p-8">
+
+        <!-- SLIDE 1: TITLE & OVERVIEW -->
+        <section id="slide-1" class="slide-transition opacity-100 scale-100 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-caramel/20 border border-amberGold/30 text-amberGold text-xs font-semibold tracking-widest uppercase">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Linguistic Rigor & Syntax
+                    </div>
+                    <h1 class="text-3xl md:text-5xl lg:text-6xl font-serifTitle font-bold text-cream leading-tight">
+                        Comprehensive Guide to <span class="gold-gradient-text">Modal Auxiliaries</span>
+                    </h1>
+                    <p class="font-editorial text-lg md:text-xl text-amberGold/90 italic tracking-wide">
+                        Mastery of Nuance, Tone, and Syntax in Professional Communication
+                    </p>
+                    <p class="text-parchment/80 leading-relaxed text-sm md:text-base font-light border-l-2 border-caramel pl-4">
+                        Modal auxiliaries are specialized auxiliary verbs that provide critical structural and pragmatic information about the function of the main verb. Unlike standard verbs, modals express cognitive attitude, stance, certainty, social obligation, permission, capability, and strategic intent.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 pt-2">
+                        <div class="p-3 rounded-lg bg-roast/80 border border-mocha text-center">
+                            <span class="block font-serifTitle text-amberGold font-bold text-lg">9 Core</span>
+                            <span class="text-xs text-parchment/60">Primary Modals</span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-roast/80 border border-mocha text-center">
+                            <span class="block font-serifTitle text-amberGold font-bold text-lg">5 Semi</span>
+                            <span class="text-xs text-parchment/60">Phrasal Modals</span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-roast/80 border border-mocha text-center col-span-2 md:col-span-1">
+                            <span class="block font-serifTitle text-amberGold font-bold text-lg">4 Rules</span>
+                            <span class="text-xs text-parchment/60">Syntax Constraints</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col items-center gap-4">
+                    <div class="relative group rounded-xl overflow-hidden border border-amberGold/30 bg-roast shadow-2xl p-2 w-full max-w-md">
+                        <img src="12220.gif" alt="Modal Auxiliaries Cover Banner" class="w-full h-auto rounded-lg object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/281e1b/dfc07d?text=Modal+Auxiliaries+Guide'">
+                        <div class="absolute bottom-4 left-4 right-4 p-2 bg-espresso/90 backdrop-blur rounded text-xs text-center border border-bark/50 font-mono text-parchment/80">
+                            Figure 1.1: Core Domain Overview
+                        </div>
+                    </div>
+                    <div class="flex gap-3 w-full max-w-md">
+                        <div class="flex-1 rounded-lg border border-bark/40 bg-mocha/40 p-2 text-center text-xs text-parchment/70 flex items-center justify-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4 text-amberGold"></i> Image Asset: 12220.gif
+                        </div>
+                        <div class="flex-1 rounded-lg border border-bark/40 bg-mocha/40 p-2 text-center text-xs text-parchment/70 flex items-center justify-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4 text-amberGold"></i> Image Asset: 12119.gif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: CORE PRINCIPLES -->
+        <section id="slide-2" class="slide-transition opacity-0 pointer-events-none scale-95 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="mb-6">
+                <span class="text-xs font-mono text-amberGold uppercase tracking-widest">Section 01</span>
+                <h2 class="text-2xl md:text-4xl font-serifTitle font-bold text-cream">Foundational Core Principles</h2>
+                <p class="text-sm text-parchment/70">To apply modal verbs accurately in professional, legal, and academic contexts, one must strictly adhere to four structural rules.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                <!-- Rule 1 -->
+                <div class="interactive-card p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-full bg-caramel/20 text-amberGold flex items-center justify-center font-bold border border-amberGold/30">1</span>
+                            <span class="text-xs font-mono text-amberGold/80 uppercase">Morphology</span>
+                        </div>
+                        <h3 class="text-lg font-serifTitle font-semibold text-cream mb-2">Invariable Form</h3>
+                        <p class="text-xs md:text-sm text-parchment/80 leading-relaxed mb-4">
+                            Modal verbs do not accept suffixes or inflections. They never take <code class="bg-espresso px-1.5 py-0.5 rounded text-amberGold">-s</code> in third-person singular present, nor do they take <code class="bg-espresso px-1.5 py-0.5 rounded text-amberGold">-ed</code> for past tenses or <code class="bg-espresso px-1.5 py-0.5 rounded text-amberGold">-ing</code> for continuous aspects.
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-espresso/60 border border-bark/30 text-xs font-mono space-y-1">
+                        <div class="text-red-400/80 flex items-center gap-2"><i data-lucide="x" class="w-3.5 h-3.5"></i> Incorrect: He musts submit the report.</div>
+                        <div class="text-emerald-400/90 flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correct: He must submit the report.</div>
+                    </div>
+                </div>
+
+                <!-- Rule 2 -->
+                <div class="interactive-card p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-full bg-caramel/20 text-amberGold flex items-center justify-center font-bold border border-amberGold/30">2</span>
+                            <span class="text-xs font-mono text-amberGold/80 uppercase">Complement Syntax</span>
+                        </div>
+                        <h3 class="text-lg font-serifTitle font-semibold text-cream mb-2">Bare Infinitive Complement</h3>
+                        <p class="text-xs md:text-sm text-parchment/80 leading-relaxed mb-4">
+                            Primary modal verbs are directly followed by the bare infinitive of the main verb (without the infinitive marker "to").
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-espresso/60 border border-bark/30 text-xs font-mono space-y-1">
+                        <div class="text-red-400/80 flex items-center gap-2"><i data-lucide="x" class="w-3.5 h-3.5"></i> Incorrect: We should to evaluate options.</div>
+                        <div class="text-emerald-400/90 flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correct: We should evaluate options.</div>
+                    </div>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="interactive-card p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-full bg-caramel/20 text-amberGold flex items-center justify-center font-bold border border-amberGold/30">3</span>
+                            <span class="text-xs font-mono text-amberGold/80 uppercase">Negation Syntax</span>
+                        </div>
+                        <h3 class="text-lg font-serifTitle font-semibold text-cream mb-2">Direct Negation</h3>
+                        <p class="text-xs md:text-sm text-parchment/80 leading-relaxed mb-4">
+                            Negation is formed simply by adding <code class="bg-espresso px-1.5 py-0.5 rounded text-amberGold">not</code> directly after the modal verb (e.g., cannot, must not, should not) without standard auxiliary do/does/did.
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-espresso/60 border border-bark/30 text-xs font-mono space-y-1">
+                        <div class="text-red-400/80 flex items-center gap-2"><i data-lucide="x" class="w-3.5 h-3.5"></i> Incorrect: You don't must enter.</div>
+                        <div class="text-emerald-400/90 flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correct: You must not enter.</div>
+                    </div>
+                </div>
+
+                <!-- Rule 4 -->
+                <div class="interactive-card p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-full bg-caramel/20 text-amberGold flex items-center justify-center font-bold border border-amberGold/30">4</span>
+                            <span class="text-xs font-mono text-amberGold/80 uppercase">Interrogative</span>
+                        </div>
+                        <h3 class="text-lg font-serifTitle font-semibold text-cream mb-2">Subject-Verb Inversion</h3>
+                        <p class="text-xs md:text-sm text-parchment/80 leading-relaxed mb-4">
+                            Interrogative structures are formed directly by inverting the modal verb position, placing it before the subject (e.g., Could you...?, Should we...?).
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-espresso/60 border border-bark/30 text-xs font-mono space-y-1">
+                        <div class="text-red-400/80 flex items-center gap-2"><i data-lucide="x" class="w-3.5 h-3.5"></i> Incorrect: Do we should proceed?</div>
+                        <div class="text-emerald-400/90 flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correct: Should we proceed?</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: GRAMMATICAL FRAMEWORK & STRUCTURE -->
+        <section id="slide-3" class="slide-transition opacity-0 pointer-events-none scale-95 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="mb-4">
+                <span class="text-xs font-mono text-amberGold uppercase tracking-widest">Section 02</span>
+                <h2 class="text-2xl md:text-4xl font-serifTitle font-bold text-cream">Grammatical Aspect & Structure</h2>
+                <p class="text-sm text-parchment/70">Modals follow explicit structural patterns according to present/future, continuous, past, or passive contexts.</p>
+            </div>
+
+            <!-- Tab Container -->
+            <div class="flex flex-wrap gap-2 mb-4 border-b border-mocha pb-3" id="structure-tabs">
+                <button onclick="switchAspectTab('present')" id="tab-present" class="aspect-tab px-4 py-2 rounded-lg text-xs md:text-sm font-medium bg-caramel text-cream border border-amberGold/50 transition">Simple Present / Future</button>
+                <button onclick="switchAspectTab('continuous')" id="tab-continuous" class="aspect-tab px-4 py-2 rounded-lg text-xs md:text-sm font-medium bg-roast text-parchment hover:bg-mocha border border-bark/40 transition">Continuous Aspect</button>
+                <button onclick="switchAspectTab('perfect')" id="tab-perfect" class="aspect-tab px-4 py-2 rounded-lg text-xs md:text-sm font-medium bg-roast text-parchment hover:bg-mocha border border-bark/40 transition">Perfect Form (Past Action)</button>
+                <button onclick="switchAspectTab('passive')" id="tab-passive" class="aspect-tab px-4 py-2 rounded-lg text-xs md:text-sm font-medium bg-roast text-parchment hover:bg-mocha border border-bark/40 transition">Passive Voice Form</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="aspect-content" class="glass-panel p-6 rounded-xl border border-mocha relative min-h-[260px] flex flex-col justify-center">
+                
+                <!-- Present Content -->
+                <div id="content-present" class="aspect-pane space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded bg-caramel/30 border border-amberGold/40 text-amberGold font-mono text-xs font-bold">Formula</span>
+                        <code class="text-sm md:text-base text-cream font-mono">Subject + Modal + Base Verb</code>
+                    </div>
+                    <div class="p-4 rounded-lg bg-espresso/80 border border-bark/40 space-y-2">
+                        <span class="text-xs text-amberGold font-semibold uppercase tracking-wider block">Professional Legal/Corporate Example:</span>
+                        <p class="text-base text-parchment italic">"The board <span class="text-amberGold font-bold">must evaluate</span> the quarterly report before the market opens tomorrow."</p>
+                    </div>
+                    <p class="text-xs md:text-sm text-parchment/70 leading-relaxed">
+                        Used to state immediate obligations, standard operating policies, capabilities, or future intentions occurring in present baseline timeline.
+                    </p>
+                </div>
+
+                <!-- Continuous Content -->
+                <div id="content-continuous" class="aspect-pane hidden space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded bg-caramel/30 border border-amberGold/40 text-amberGold font-mono text-xs font-bold">Formula</span>
+                        <code class="text-sm md:text-base text-cream font-mono">Subject + Modal + be + Verb-ing</code>
+                    </div>
+                    <div class="p-4 rounded-lg bg-espresso/80 border border-bark/40 space-y-2">
+                        <span class="text-xs text-amberGold font-semibold uppercase tracking-wider block">Executive Communication Example:</span>
+                        <p class="text-base text-parchment italic">"She <span class="text-amberGold font-bold">should be presenting</span> her key findings to the executive panel right now."</p>
+                    </div>
+                    <p class="text-xs md:text-sm text-parchment/70 leading-relaxed">
+                        Expresses an action logically expected or required to be in progress at the moment of speaking or at a specified timeframe.
+                    </p>
+                </div>
+
+                <!-- Perfect Content -->
+                <div id="content-perfect" class="aspect-pane hidden space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded bg-caramel/30 border border-amberGold/40 text-amberGold font-mono text-xs font-bold">Formula</span>
+                        <code class="text-sm md:text-base text-cream font-mono">Subject + Modal + have + Past Participle (V3)</code>
+                    </div>
+                    <div class="p-4 rounded-lg bg-espresso/80 border border-bark/40 space-y-2">
+                        <span class="text-xs text-amberGold font-semibold uppercase tracking-wider block">Retrospective Analysis Example:</span>
+                        <p class="text-base text-parchment italic">"The project manager <span class="text-amberGold font-bold">could have avoided</span> the delay had he delegated the administrative workload earlier."</p>
+                    </div>
+                    <p class="text-xs md:text-sm text-parchment/70 leading-relaxed">
+                        Reflects on unfulfilled past possibilities, speculative past deductions, or retrospective critiques of past executive actions.
+                    </p>
+                </div>
+
+                <!-- Passive Content -->
+                <div id="content-passive" class="aspect-pane hidden space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded bg-caramel/30 border border-amberGold/40 text-amberGold font-mono text-xs font-bold">Formula</span>
+                        <code class="text-sm md:text-base text-cream font-mono">Subject + Modal + be / have been + Past Participle</code>
+                    </div>
+                    <div class="p-4 rounded-lg bg-espresso/80 border border-bark/40 space-y-2">
+                        <span class="text-xs text-amberGold font-semibold uppercase tracking-wider block">Regulatory Compliance Example:</span>
+                        <p class="text-base text-parchment italic">"All safety compliance forms <span class="text-amberGold font-bold">must be signed</span> prior to site access."</p>
+                    </div>
+                    <p class="text-xs md:text-sm text-parchment/70 leading-relaxed">
+                        Shifts focus to the action or target object rather than the agent, standard in formal policy documentation, contracts, and safety codes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: PRIMARY MODALS PART 1 (Can, Could, May, Might, Must) -->
+        <section id="slide-4" class="slide-transition opacity-0 pointer-events-none scale-95 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="mb-4">
+                <span class="text-xs font-mono text-amberGold uppercase tracking-widest">Section 03 — Part 1</span>
+                <h2 class="text-2xl md:text-3xl font-serifTitle font-bold text-cream">Primary Modal Verbs (Can, Could, May, Might, Must)</h2>
+            </div>
+
+            <!-- Accordion / Grid list -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3 h-full max-h-[520px] overflow-y-auto pr-1">
+                <!-- Can -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha flex flex-col justify-between hover:border-amberGold/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-serifTitle text-xl font-bold text-amberGold">Can</span>
+                            <span class="text-[10px] font-mono bg-espresso px-2 py-0.5 rounded text-parchment/60">Present Ability</span>
+                        </div>
+                        <div class="space-y-2 text-xs text-parchment/80">
+                            <p><strong>Functions:</strong> Present ability, informal permission, theoretical possibility.</p>
+                            <p><strong>Context:</strong> Business skills, workplace directives.</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2 bg-espresso/70 rounded border border-bark/30 text-[11px] text-parchment italic">
+                        "He can analyze complex data structures with exceptional precision."
+                    </div>
+                </div>
+
+                <!-- Could -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha flex flex-col justify-between hover:border-amberGold/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-serifTitle text-xl font-bold text-amberGold">Could</span>
+                            <span class="text-[10px] font-mono bg-espresso px-2 py-0.5 rounded text-parchment/60">Past / Polite</span>
+                        </div>
+                        <div class="space-y-2 text-xs text-parchment/80">
+                            <p><strong>Functions:</strong> Past ability, polite requests, hypothetical option.</p>
+                            <p><strong>Context:</strong> Diplomatic requests, retrospective analysis.</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2 bg-espresso/70 rounded border border-bark/30 text-[11px] text-parchment italic">
+                        "Could you please forward the revised financial projection to compliance?"
+                    </div>
+                </div>
+
+                <!-- May -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha flex flex-col justify-between hover:border-amberGold/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-serifTitle text-xl font-bold text-amberGold">May</span>
+                            <span class="text-[10px] font-mono bg-espresso px-2 py-0.5 rounded text-parchment/60">Formal Permission</span>
+                        </div>
+                        <div class="space-y-2 text-xs text-parchment/80">
+                            <p><strong>Functions:</strong> Formal permission, factual medium possibility.</p>
+                            <p><strong>Context:</strong> Legal texts, formal forecasts.</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2 bg-espresso/70 rounded border border-bark/30 text-[11px] text-parchment italic">
+                        "Authorized personnel may enter only after presenting identification."
+                    </div>
+                </div>
+
+                <!-- Might -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha flex flex-col justify-between hover:border-amberGold/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-serifTitle text-xl font-bold text-amberGold">Might</span>
+                            <span class="text-[10px] font-mono bg-espresso px-2 py-0.5 rounded text-parchment/60">Tentative</span>
+                        </div>
+                        <div class="space-y-2 text-xs text-parchment/80">
+                            <p><strong>Functions:</strong> Weak possibility, soft recommendations, past speculation.</p>
+                            <p><strong>Context:</strong> Risk analysis, strategic planning.</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2 bg-espresso/70 rounded border border-bark/30 text-[11px] text-parchment italic">
+                        "Trade policy changes might trigger temporary stock fluctuations."
+                    </div>
+                </div>
+
+                <!-- Must -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha flex flex-col justify-between hover:border-amberGold/50 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-serifTitle text-xl font-bold text-amberGold">Must</span>
+                            <span class="text-[10px] font-mono bg-espresso px-2 py-0.5 rounded text-parchment/60">Obligation / Deduction</span>
+                        </div>
+                        <div class="space-y-2 text-xs text-parchment/80">
+                            <p><strong>Functions:</strong> Strong internal obligation, strict rule, high certainty deduction.</p>
+                            <p><strong>Context:</strong> Compliance, diagnostics.</p>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-2 bg-espresso/70 rounded border border-bark/30 text-[11px] text-parchment italic">
+                        "To preserve integrity, researchers must cite all primary data."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: PRIMARY MODALS PART 2 (Shall, Should, Will, Would) -->
+        <section id="slide-5" class="slide-transition opacity-0 pointer-events-none scale-95 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="mb-4">
+                <span class="text-xs font-mono text-amberGold uppercase tracking-widest">Section 03 — Part 2</span>
+                <h2 class="text-2xl md:text-3xl font-serifTitle font-bold text-cream">Primary Modal Verbs (Shall, Should, Will, Would)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 h-full max-h-[520px] overflow-y-auto">
+                <!-- Shall -->
+                <div class="p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between interactive-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serifTitle text-2xl font-bold text-amberGold">Shall</span>
+                            <span class="text-xs font-mono bg-espresso px-2 py-1 rounded text-amberGold">Legal Mandate</span>
+                        </div>
+                        <ul class="text-xs text-parchment/80 space-y-2 list-disc pl-4">
+                            <li><strong>Functions:</strong> Formal offers, binding legal obligations, mandatory contracts.</li>
+                            <li><strong>Practical Context:</strong> Legal drafting, formal protocol.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-3 bg-espresso/80 rounded border border-bark/40 text-xs text-parchment italic">
+                        "The tenant <span class="text-amberGold font-bold">shall submit</span> the monthly rental payment on or before the first calendar day."
+                    </div>
+                </div>
+
+                <!-- Should -->
+                <div class="p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between interactive-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serifTitle text-2xl font-bold text-amberGold">Should</span>
+                            <span class="text-xs font-mono bg-espresso px-2 py-1 rounded text-amberGold">Advice / Expectation</span>
+                        </div>
+                        <ul class="text-xs text-parchment/80 space-y-2 list-disc pl-4">
+                            <li><strong>Functions:</strong> Recommendations, duties, logical expectations, past critiques.</li>
+                            <li><strong>Practical Context:</strong> Consultative feedback, SOPs.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-3 bg-espresso/80 rounded border border-bark/40 text-xs text-parchment italic">
+                        "Senior executives <span class="text-amberGold font-bold">should review</span> the terms before signing binding documentation."
+                    </div>
+                </div>
+
+                <!-- Will -->
+                <div class="p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between interactive-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serifTitle text-2xl font-bold text-amberGold">Will</span>
+                            <span class="text-xs font-mono bg-espresso px-2 py-1 rounded text-amberGold">Intention / Promise</span>
+                        </div>
+                        <ul class="text-xs text-parchment/80 space-y-2 list-disc pl-4">
+                            <li><strong>Functions:</strong> Firm commitments, spontaneous decisions, predictions with conviction.</li>
+                            <li><strong>Practical Context:</strong> Project roadmaps, client SLAs.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-3 bg-espresso/80 rounded border border-bark/40 text-xs text-parchment italic">
+                        "We <span class="text-amberGold font-bold">will address</span> all outstanding customer complaints within twenty-four hours."
+                    </div>
+                </div>
+
+                <!-- Would -->
+                <div class="p-5 rounded-xl bg-roast border border-mocha flex flex-col justify-between interactive-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-serifTitle text-2xl font-bold text-amberGold">Would</span>
+                            <span class="text-xs font-mono bg-espresso px-2 py-1 rounded text-amberGold">Hypothetical / Habit</span>
+                        </div>
+                        <ul class="text-xs text-parchment/80 space-y-2 list-disc pl-4">
+                            <li><strong>Functions:</strong> Hypothetical conditions, past repeated habits, polite offers.</li>
+                            <li><strong>Practical Context:</strong> Scenario planning, narrative analysis.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-3 bg-espresso/80 rounded border border-bark/40 text-xs text-parchment italic">
+                        "If the company had larger reserves, it <span class="text-amberGold font-bold">would invest</span> in renewable energy."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: SEMI-MODALS & PHRASAL MODALS -->
+        <section id="slide-6" class="slide-transition opacity-0 pointer-events-none scale-95 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="mb-4">
+                <span class="text-xs font-mono text-amberGold uppercase tracking-widest">Section 04</span>
+                <h2 class="text-2xl md:text-3xl font-serifTitle font-bold text-cream">Semi-Modals & Phrasal Auxiliary Expressions</h2>
+                <p class="text-xs md:text-sm text-parchment/70">Semi-modals function similarly to modal auxiliaries in meaning but follow standard main-verb inflection and agreement rules.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Ought to -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serifTitle font-semibold text-lg text-amberGold">Ought to</h3>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-espresso text-parchment/70">Moral Duty</span>
+                    </div>
+                    <p class="text-xs text-parchment/80"><strong>Functions:</strong> Ethical obligation, moral duty, strong advice.</p>
+                    <div class="p-2.5 rounded bg-espresso/80 text-xs text-parchment italic border border-bark/30">
+                        "Organizations <span class="text-amberGold">ought to prioritize</span> environmental sustainability."
+                    </div>
+                </div>
+
+                <!-- Have to / Has to / Had to -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serifTitle font-semibold text-lg text-amberGold">Have to / Has to / Had to</h3>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-espresso text-parchment/70">External Necessity</span>
+                    </div>
+                    <p class="text-xs text-parchment/80"><strong>Functions:</strong> Rules imposed by external authorities or physical circumstances.</p>
+                    <div class="p-2.5 rounded bg-espresso/80 text-xs text-parchment italic border border-bark/30">
+                        "Pilots <span class="text-amberGold">have to complete</span> annual simulator training to maintain certification."
+                    </div>
+                </div>
+
+                <!-- Be able to -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serifTitle font-semibold text-lg text-amberGold">Be able to</h3>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-espresso text-parchment/70">Tensed Ability</span>
+                    </div>
+                    <p class="text-xs text-parchment/80"><strong>Functions:</strong> Specific achievements, future/past capabilities across tenses.</p>
+                    <div class="p-2.5 rounded bg-espresso/80 text-xs text-parchment italic border border-bark/30">
+                        "Team members <span class="text-amberGold">will be able to construct</span> predictive models independently."
+                    </div>
+                </div>
+
+                <!-- Used to -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serifTitle font-semibold text-lg text-amberGold">Used to</h3>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-espresso text-parchment/70">Discontinued Habit</span>
+                    </div>
+                    <p class="text-xs text-parchment/80"><strong>Functions:</strong> Past states or routines that no longer exist in the present.</p>
+                    <div class="p-2.5 rounded bg-espresso/80 text-xs text-parchment italic border border-bark/30">
+                        "The legacy system <span class="text-amberGold">used to store</span> records on physical local servers."
+                    </div>
+                </div>
+
+                <!-- Be supposed to / Be allowed to -->
+                <div class="p-4 rounded-xl bg-roast border border-mocha space-y-2 col-span-1 md:col-span-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serifTitle font-semibold text-lg text-amberGold">Be supposed to / Be allowed to</h3>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-espresso text-parchment/70">Expectation & Authorization</span>
+                    </div>
+                    <p class="text-xs text-parchment/80"><strong>Functions:</strong> Formal expectations based on protocol (supposed to) or explicit access clearance (allowed to).</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <div class="p-2.5 rounded bg-espresso/80 text-xs text-parchment italic border border-bark/30">
+                            "The crew <span class="text-amberGold">is supposed to inspect</span> generators monthly."
+                        </div>
+                        <div class="p-2.5 rounded bg-espresso/80 text-xs text-parchment italic border border-bark/30">
+                            "Consultants <span class="text-amberGold">are not allowed to view</span> internal salary structures."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: PRAGMATIC NUANCE MATRIX -->
+        <section id="slide-7" class="slide-transition opacity-0 pointer-events-none scale-95 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="mb-4">
+                <span class="text-xs font-mono text-amberGold uppercase tracking-widest">Section 05</span>
+                <h2 class="text-2xl md:text-3xl font-serifTitle font-bold text-cream">Pragmatic Nuance Matrix</h2>
+                <p class="text-xs md:text-sm text-parchment/70">Strategic selection of modals based on degree of certainty, obligation force, advice directness, and formality.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-2 mb-3" id="matrix-filters">
+                <button onclick="filterMatrix('all')" class="matrix-btn px-3 py-1 rounded-full text-xs font-semibold bg-amberGold text-espresso">All Categories</button>
+                <button onclick="filterMatrix('deduction')" class="matrix-btn px-3 py-1 rounded-full text-xs font-semibold bg-roast text-parchment hover:bg-mocha border border-bark/40">Deduction (Certainty)</button>
+                <button onclick="filterMatrix('obligation')" class="matrix-btn px-3 py-1 rounded-full text-xs font-semibold bg-roast text-parchment hover:bg-mocha border border-bark/40">Obligation (Force)</button>
+                <button onclick="filterMatrix('advice')" class="matrix-btn px-3 py-1 rounded-full text-xs font-semibold bg-roast text-parchment hover:bg-mocha border border-bark/40">Advice (Directness)</button>
+                <button onclick="filterMatrix('permission')" class="matrix-btn px-3 py-1 rounded-full text-xs font-semibold bg-roast text-parchment hover:bg-mocha border border-bark/40">Permission (Formality)</button>
+            </div>
+
+            <!-- Matrix Table -->
+            <div class="overflow-x-auto rounded-xl border border-mocha glass-panel">
+                <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-espresso/90 text-amberGold font-serifTitle border-b border-mocha">
+                        <tr>
+                            <th class="p-3 md:p-4">Category</th>
+                            <th class="p-3 md:p-4">Hierarchy Selection</th>
+                            <th class="p-3 md:p-4">Practical Function & Strategic Nuance</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-mocha/60 text-parchment/90" id="matrix-table-body">
+                        <tr class="matrix-row deduction hover:bg-mocha/30 transition">
+                            <td class="p-3 md:p-4 font-semibold text-amberGold">Deduction (Certainty)</td>
+                            <td class="p-3 md:p-4 font-mono text-cream">Must &gt; Should &gt; May &gt; Might</td>
+                            <td class="p-3 md:p-4">Use <strong>must</strong> for factual deductions supported by direct evidence; <strong>might</strong> for distant, tentative speculative possibilities.</td>
+                        </tr>
+                        <tr class="matrix-row obligation hover:bg-mocha/30 transition">
+                            <td class="p-3 md:p-4 font-semibold text-amberGold">Obligation (Force)</td>
+                            <td class="p-3 md:p-4 font-mono text-cream">Must (Internal) vs. Have to (External)</td>
+                            <td class="p-3 md:p-4">Use <strong>must</strong> for speaker-imposed standards or strict rules; <strong>have to</strong> for external laws or system constraints.</td>
+                        </tr>
+                        <tr class="matrix-row advice hover:bg-mocha/30 transition">
+                            <td class="p-3 md:p-4 font-semibold text-amberGold">Advice (Directness)</td>
+                            <td class="p-3 md:p-4 font-mono text-cream">Had better &gt; Ought to / Should</td>
+                            <td class="p-3 md:p-4">Use <strong>had better</strong> to signal urgent warnings and negative consequences; <strong>should / ought to</strong> for recommendations.</td>
+                        </tr>
+                        <tr class="matrix-row permission hover:bg-mocha/30 transition">
+                            <td class="p-3 md:p-4 font-semibold text-amberGold">Permission (Formality)</td>
+                            <td class="p-3 md:p-4 font-mono text-cream">May &gt; Could &gt; Can</td>
+                            <td class="p-3 md:p-4">Use <strong>may</strong> in written contracts and legal codes; <strong>could</strong> for diplomatic requests; <strong>can</strong> for casual directives.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: MIND MAP VISUALIZER & HOTSPOTS -->
+        <section id="slide-8" class="slide-transition opacity-0 pointer-events-none scale-95 absolute inset-0 p-4 md:p-8 flex flex-col justify-center max-w-7xl mx-auto overflow-y-auto">
+            <div class="mb-3 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-mono text-amberGold uppercase tracking-widest">Section 06</span>
+                    <h2 class="text-2xl md:text-3xl font-serifTitle font-bold text-cream">Mind Map Synthesis & Visual Breakdown</h2>
+                </div>
+                <button onclick="openImageModal('12221.png')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-mocha hover:bg-bark border border-amberGold/30 text-xs text-amberGold transition">
+                    <i data-lucide="zoom-in" class="w-4 h-4"></i> Fullscreen Map
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Interactive Mindmap canvas box -->
+                <div class="lg:col-span-7 relative group rounded-xl border border-amberGold/40 bg-roast p-2 overflow-hidden shadow-2xl">
+                    <img id="mindmap-img" src="12221.png" alt="Modal Auxiliaries Mind Map Visual Breakdown" class="w-full h-auto rounded-lg object-contain max-h-[420px] mx-auto cursor-pointer" onclick="openImageModal('12221.png')" onerror="this.onerror=null; this.src='https://placehold.co/800x500/281e1b/dfc07d?text=Modal+Auxiliaries+Mind+Map'">
+                    
+                    <!-- Interactive Hotspots -->
+                    <button onclick="showHotspotInfo('core')" class="absolute top-[20%] left-[18%] w-7 h-7 rounded-full bg-amberGold/80 text-espresso font-bold text-xs flex items-center justify-center hotspot-ring hover:scale-110 transition" title="Core Principles">1</button>
+                    <button onclick="showHotspotInfo('grammar')" class="absolute top-[20%] right-[18%] w-7 h-7 rounded-full bg-amberGold/80 text-espresso font-bold text-xs flex items-center justify-center hotspot-ring hover:scale-110 transition" title="Grammatical Structures">2</button>
+                    <button onclick="showHotspotInfo('primary')" class="absolute bottom-[25%] left-[18%] w-7 h-7 rounded-full bg-amberGold/80 text-espresso font-bold text-xs flex items-center justify-center hotspot-ring hover:scale-110 transition" title="Primary Modals">3</button>
+                    <button onclick="showHotspotInfo('semi')" class="absolute bottom-[25%] right-[18%] w-7 h-7 rounded-full bg-amberGold/80 text-espresso font-bold text-xs flex items-center justify-center hotspot-ring hover:scale-110 transition" title="Semi-Modals">4</button>
+                </div>
+
+                <!-- Hotspot Explanation Sidebar -->
+                <div class="lg:col-span-5 p-5 rounded-xl bg-roast border border-mocha glass-panel space-y-4">
+                    <div class="flex items-center gap-2 border-b border-mocha pb-2">
+                        <i data-lucide="info" class="w-4 h-4 text-amberGold"></i>
+                        <h3 id="hotspot-title" class="font-serifTitle font-bold text-amberGold text-base">Interactive Mind Map Node</h3>
+                    </div>
+                    <p id="hotspot-desc" class="text-xs md:text-sm text-parchment/80 leading-relaxed">
+                        Click any numbered hotspot circle (1–4) on the mind map image to inspect specific syntactic quadrants and rule structures.
+                    </p>
+                    <div id="hotspot-bullets" class="space-y-2 text-xs text-parchment/70 font-mono pt-2">
+                        <div class="p-2 rounded bg-espresso/60 border border-bark/30">Node 1: Core Invariable Principles</div>
+                        <div class="p-2 rounded bg-espresso/60 border border-bark/30">Node 2: Tense & Passive Formulations</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide Jump Navigation Drawer -->
+    <div id="slide-drawer" class="fixed inset-y-0 right-0 w-80 bg-roast/95 backdrop-blur-md border-l border-mocha z-50 transform translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between shadow-2xl">
+        <div>
+            <div class="flex items-center justify-between mb-6 border-b border-mocha pb-4">
+                <h3 class="font-serifTitle font-bold text-amberGold">Presentation Slides</h3>
+                <button onclick="toggleDrawer()" class="p-1 rounded hover:bg-mocha text-parchment"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-2 font-mono text-xs">
+                <button onclick="goToSlide(1); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>1. Title & Executive Overview</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+                <button onclick="goToSlide(2); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>2. Foundational Core Principles</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+                <button onclick="goToSlide(3); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>3. Aspect & Grammatical Structure</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+                <button onclick="goToSlide(4); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>4. Primary Modals (Part 1)</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+                <button onclick="goToSlide(5); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>5. Primary Modals (Part 2)</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+                <button onclick="goToSlide(6); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>6. Semi-Modals & Phrasal Forms</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+                <button onclick="goToSlide(7); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>7. Pragmatic Nuance Matrix</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+                <button onclick="goToSlide(8); toggleDrawer()" class="w-full text-left p-3 rounded-lg bg-mocha/60 hover:bg-caramel/40 text-parchment hover:text-white flex items-center justify-between border border-bark/30">
+                    <span>8. Mind Map Visual Breakdown</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amberGold"></i>
+                </button>
+            </div>
+        </div>
+        <div class="text-[11px] text-parchment/40 text-center font-mono">
+            Academic Presentation • Espresso Theme
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="image-modal" class="fixed inset-0 bg-espresso/90 backdrop-blur-lg z-50 hidden flex flex-col items-center justify-center p-4">
+        <button onclick="closeImageModal()" class="absolute top-6 right-6 p-2 rounded-full bg-mocha hover:bg-bark text-cream transition">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <img id="modal-img-target" src="" alt="Zoomed view" class="max-w-full max-h-[85vh] rounded-xl border border-amberGold/50 object-contain shadow-2xl">
+    </div>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="h-16 border-t border-mocha/50 bg-roast/90 backdrop-blur px-4 md:px-8 flex items-center justify-between z-30 shrink-0">
+        <div class="flex items-center gap-2 text-xs text-parchment/60 font-mono">
+            <span>Use <kbd class="px-1.5 py-0.5 bg-espresso border border-bark rounded text-amberGold">←</kbd> <kbd class="px-1.5 py-0.5 bg-espresso border border-bark rounded text-amberGold">→</kbd> Keys to Navigate</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="prev-btn" onclick="prevSlide()" class="px-4 py-2 rounded-lg bg-mocha hover:bg-bark border border-bark/50 text-parchment hover:text-white text-xs font-semibold flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous
+            </button>
+            <button id="next-btn" onclick="nextSlide()" class="px-5 py-2 rounded-lg bg-caramel hover:bg-bark border border-amberGold/40 text-cream text-xs font-semibold flex items-center gap-2 shadow-md transition">
+                Next <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function updateSlideUI() {
+            // Hide all slides
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                if (slide) {
+                    if (i === currentSlide) {
+                        slide.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+                        slide.classList.add('opacity-100', 'scale-100');
+                    } else {
+                        slide.classList.remove('opacity-100', 'scale-100');
+                        slide.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+                    }
+                }
+            }
+
+            // Update Progress Bar & Counter
+            const progressPercentage = (currentSlide / totalSlides) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+            document.getElementById('current-slide-num').innerText = currentSlide;
+
+            // Update Navigation Buttons state
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.innerHTML = currentSlide === totalSlides 
+                ? 'Finish <i data-lucide="check-circle" class="w-4 h-4"></i>' 
+                : 'Next <i data-lucide="arrow-right" class="w-4 h-4"></i>';
+
+            // Refresh icons inside dynamic content
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlideUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlideUI();
+            }
+        }
+
+        function goToSlide(slideNum) {
+            if (slideNum >= 1 && slideNum <= totalSlides) {
+                currentSlide = slideNum;
+                updateSlideUI();
+            }
+        }
+
+        function toggleDrawer() {
+            const drawer = document.getElementById('slide-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => console.log(err));
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Tab Switcher for Slide 3
+        function switchAspectTab(tabKey) {
+            const tabs = document.querySelectorAll('.aspect-tab');
+            const panes = document.querySelectorAll('.aspect-pane');
+
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-caramel', 'text-cream');
+                tab.classList.add('bg-roast', 'text-parchment');
+            });
+
+            panes.forEach(pane => pane.classList.add('hidden'));
+
+            const activeTab = document.getElementById(`tab-${tabKey}`);
+            const activePane = document.getElementById(`content-${tabKey}`);
+
+            if (activeTab && activePane) {
+                activeTab.classList.remove('bg-roast', 'text-parchment');
+                activeTab.classList.add('bg-caramel', 'text-cream');
+                activePane.classList.remove('hidden');
+            }
+        }
+
+        // Matrix Filtering for Slide 7
+        function filterMatrix(category) {
+            const rows = document.querySelectorAll('.matrix-row');
+            const btns = document.querySelectorAll('.matrix-btn');
+
+            btns.forEach(btn => {
+                btn.classList.remove('bg-amberGold', 'text-espresso');
+                btn.classList.add('bg-roast', 'text-parchment');
+            });
+
+            // Highlight clicked button
+            event.currentTarget.classList.remove('bg-roast', 'text-parchment');
+            event.currentTarget.classList.add('bg-amberGold', 'text-espresso');
+
+            rows.forEach(row => {
+                if (category === 'all' || row.classList.contains(category)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Mindmap Hotspots Info for Slide 8
+        const hotspotData = {
+            core: {
+                title: "1. Core Principles Quadrant",
+                desc: "Defines the 4 non-negotiable structural constraints: Invariable Form (no -s/-ed/-ing), Bare Infinitive complement, Direct Negation, and Inversion for questions.",
+                bullets: [
+                    "• Invariable baseline structure",
+                    "• Zero suffix inflection across tenses",
+                    "• Complement: Bare Infinitive without 'to'"
+                ]
+            },
+            grammar: {
+                title: "2. Grammatical Structures Quadrant",
+                desc: "Covers standard aspects including Simple Present/Future, Continuous (be + -ing), Perfect (have + V3), and Passive Voice formulations.",
+                bullets: [
+                    "• S + Modal + be + V-ing (Continuous)",
+                    "• S + Modal + have + V3 (Perfect Retrospective)",
+                    "• Passive voice integration for policy compliance"
+                ]
+            },
+            primary: {
+                title: "3. Primary Modal Verbs Quadrant",
+                desc: "Examines the 9 main modal auxiliaries: Can, Could, May, Might, Must, Shall, Should, Will, Would along with their precise pragmatic degrees.",
+                bullets: [
+                    "• Can / Could: Ability & Diplomatic Requests",
+                    "• May / Might: Formality & Tentative Possibility",
+                    "• Must / Should: Strict Obligation & Recommendations"
+                ]
+            },
+            semi: {
+                title: "4. Semi-Modals Quadrant",
+                desc: "Explains phrasal verbs functioning modally (Ought to, Have to, Be able to, Used to, Be supposed/allowed to) that accept traditional conjugation.",
+                bullets: [
+                    "• Ought to: Ethical & Moral duties",
+                    "• Have to: External necessity & legal compulsion",
+                    "• Be able to: Capability across arbitrary tenses"
+                ]
+            }
+        };
+
+        function showHotspotInfo(key) {
+            const data = hotspotData[key];
+            if (!data) return;
+
+            document.getElementById('hotspot-title').innerText = data.title;
+            document.getElementById('hotspot-desc').innerText = data.desc;
+
+            const bulletContainer = document.getElementById('hotspot-bullets');
+            bulletContainer.innerHTML = data.bullets.map(b => `<div class="p-2 rounded bg-espresso/60 border border-bark/30 text-amberGold">${b}</div>`).join('');
+        }
+
+        // Image Zoom Modal Functions
+        function openImageModal(imgSrc) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-img-target');
+            modalImg.src = imgSrc;
+            modal.classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+        }
+
+        // Keyboard Navigation Support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+
+        // Download Standalone Source Code
+        function downloadStandaloneSource() {
+            const fullHtmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize icons and UI on load
+        window.onload = function() {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            updateSlideUI();
+        };
+    </script>
+</body>
+</html>
